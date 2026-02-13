@@ -2,12 +2,13 @@ import { Route, Routes, Link } from 'react-router-dom';
 import Home from './components/Home';
 import About from './components/About';
 import Services from './components/Services';
+import './App.css';
 
 function App() {
   
   return (
     <>
-      <h1>Hello World</h1>
+      <h1 className='text-3xl font-bold'>Hello World</h1>
       <Routes>
         <Route index element={<Home />} />
         <Route path="/about" element={<About />} />
