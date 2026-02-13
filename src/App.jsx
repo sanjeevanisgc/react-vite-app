@@ -1,7 +1,11 @@
-import { Route, Routes, Link } from 'react-router-dom';
-import Home from './components/Home';
-import About from './components/About';
-import Services from './components/Services';
+import { Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Categories from './components/Categories';
+import Features from './components/Features';
+import Testimonials from './components/Testimonials';
+import CTA from './components/CTA';
+import Footer from './components/Footer';
 import './App.css';
 
 function App() {
@@ -10,27 +14,20 @@ function App() {
     <>
       <h1 className='text-3xl font-bold'>Hello World</h1>
       <Routes>
-        <Route index element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path='/services' element={<Services />} />
-        <Route path='*' element={<h2>No match found</h2>} />
+        {/* <Route index element={<Home />} />*/}
+        <Route path="/menu" element={<Categories />} />
+        <Route path='/about' element={<Features />} />
+        <Route path='/reviews' element={<Testimonials />} />
+        <Route path='*' element={<h2>No match found</h2>} /> 
       </Routes>
-       <nav>
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-          <li>
-            <Link to="/services">Services</Link>
-          </li>
-          <li>
-            <Link to="/nothing-here">Nothing Here</Link>
-          </li>
-        </ul>
-      </nav>
+      
+      <Navbar />
+      <Hero />
+      <Categories />
+      <Features />
+      <Testimonials />
+      <CTA />
+      <Footer />
     </>
   )
 }
